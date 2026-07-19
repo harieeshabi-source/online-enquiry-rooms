@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Majas Mandi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --charcoal:#1b1410;
+    --charcoal-2:#241a14;
+    --ember:#c1440e;
+    --ember-dark:#8f320a;
+    --saffron:#e8a33d;
+    --rice:#f3e8d2;
+    --rice-dim:#c9bda3;
+    --brass:#9c7a3c;
+    --cardamom:#6e8046;
+    --card-bg:#2a1f17;
+    --shadow: 0 20px 40px -20px rgba(0,0,0,.6);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--charcoal);
+    color:var(--rice);
+    font-family:'Poppins',sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Amiri',serif;}
+  ::selection{background:var(--ember);color:var(--rice);}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky;top:0;z-index:40;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 5vw;
+    background:rgba(27,20,16,.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(156,122,60,.25);
+  }
+  .nav-logo{display:flex;align-items:center;gap:10px;}
+  .nav-logo .mark{
+    width:36px;height:36px;border-radius:50%;
+    border:1.5px solid var(--saffron);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Amiri',serif;color:var(--saffron);font-size:18px;
+  }
+  .nav-logo .word{font-family:'Amiri',serif;font-size:22px;letter-spacing:.5px;color:var(--rice);}
+  .cart-btn{
+    position:relative;
+    background:var(--ember);
+    border:none;color:var(--rice);
+    padding:10px 18px;border-radius:30px;
+    font-family:'Poppins',sans-serif;font-size:14px;font-weight:500;
+    cursor:pointer;display:flex;align-items:center;gap:8px;
+    transition:transform .15s ease, background .2s ease;
+  }
+  .cart-btn:hover{background:var(--ember-dark);transform:translateY(-1px);}
+  .cart-count{
+    background:var(--saffron);color:var(--charcoal);
+    border-radius:50%;width:20px;height:20px;font-size:11px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:82vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+    padding:40px 5vw 80px;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse at 50% 110%, rgba(193,68,14,.35), transparent 60%),
+      radial-gradient(ellipse at 20% -10%, rgba(232,163,61,.12), transparent 55%),
+      var(--charcoal);
+  }
+  .steam{
+    position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+    width:340px;height:340px;pointer-events:none;
+  }
+  .steam span{
+    position:absolute;bottom:0;
+    width:60px;height:220px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(243,232,210,.14), transparent 70%);
+    filter:blur(6px);
+    animation:rise 7s ease-in infinite;
+  }
+  .steam span:nth-child(1){left:40px;animation-delay:0s;}
+  .steam span:nth-child(2){left:130px;animation-delay:2.2s;width:80px;}
+  .steam span:nth-child(3){left:220px;animation-delay:4.1s;}
+  @keyframes rise{
+    0%{transform:translateY(20px) scale(.8);opacity:0;}
+    20%{opacity:.9;}
+    100%{transform:translateY(-260px) scale(1.3);opacity:0;}
+  }
+  .eyebrow{
+    color:var(--saffron);letter-spacing:4px;font-size:12px;text-transform:uppercase;
+    font-weight:500;margin-bottom:18px;position:relative;z-index:2;
+  }
+  .hero h1{
+    font-size:clamp(52px,10vw,110px);
+    margin:0;color:var(--rice);line-height:1;position:relative;z-index:2;
+    text-shadow:0 10px 40px rgba(0,0,0,.5);
+  }
+  .hero h1 em{color:var(--ember);font-style:normal;}
+  .hero p{
+    max-width:480px;margin:22px auto 34px;color:var(--rice-dim);
+    font-size:16px;line-height:1.7;position:relative;z-index:2;
+  }
+  .btn-primary{
+    position:relative;z-index:2;
+    background:transparent;
+    border:1.5px solid var(--saffron);color:var(--saffron);
+    padding:14px 34px;border-radius:2px;
+    font-family:'Poppins',sans-serif;letter-spacing:1.5px;font-size:13px;text-transform:uppercase;
+    cursor:pointer;transition:.25s ease;text-decoration:none;display:inline-block;
+  }
+  .btn-primary:hover{background:var(--saffron);color:var(--charcoal);}
+
+  /* ---------- MENU ---------- */
+  .menu-section{padding:70px 6vw 40px;max-width:1180px;margin:0 auto;}
+  .cat-head{
+    display:flex;align-items:baseline;gap:16px;margin:60px 0 28px;
+  }
+  .cat-head:first-child{margin-top:0;}
+  .cat-head h2{font-size:30px;color:var(--saffron);margin:0;font-weight:700;}
+  .cat-head .line{flex:1;height:1px;background:linear-gradient(90deg, rgba(156,122,60,.5), transparent);}
+  .cat-desc{color:var(--rice-dim);font-size:13px;margin:-20px 0 26px;}
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+    gap:22px;
+  }
+  .card{
+    background:var(--card-bg);
+    border:1px solid rgba(156,122,60,.2);
+    border-radius:6px;
+    padding:20px;
+    display:flex;flex-direction:column;gap:12px;
+    box-shadow:var(--shadow);
+    transition:transform .2s ease, border-color .2s ease;
+  }
+  .card:hover{transform:translateY(-4px);border-color:rgba(232,163,61,.5);}
+  .plate{width:64px;height:64px;flex-shrink:0;border-radius:50%;overflow:hidden;border:2px solid rgba(232,163,61,.35);}
+  .plate img{width:100%;height:100%;object-fit:cover;display:block;}
+  .card-top{display:flex;align-items:center;gap:14px;}
+  .card h3{margin:0;font-size:18px;color:var(--rice);font-weight:700;}
+  .card .desc{font-size:12.5px;color:var(--rice-dim);line-height:1.5;min-height:32px;margin:0;}
+  .card-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:6px;border-top:1px dashed rgba(156,122,60,.3);}
+  .price{font-family:'Poppins',sans-serif;font-weight:600;font-size:17px;color:var(--saffron);}
+  .stepper{display:flex;align-items:center;gap:10px;}
+  .stepper button{
+    width:26px;height:26px;border-radius:50%;
+    border:1px solid var(--brass);background:transparent;color:var(--rice);
+    cursor:pointer;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;
+    transition:.2s ease;
+  }
+  .stepper button:hover{background:var(--ember);border-color:var(--ember);}
+  .stepper button:disabled{opacity:.3;cursor:not-allowed;}
+  .stepper .qty{min-width:16px;text-align:center;font-size:14px;font-weight:600;}
+
+  /* ---------- CART DRAWER ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(0,0,0,.55);
+    opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:50;
+  }
+  .overlay.open{opacity:1;pointer-events:auto;}
+  .drawer{
+    position:fixed;top:0;right:0;height:100%;width:min(400px,92vw);
+    background:var(--charcoal-2);
+    border-left:1px solid rgba(156,122,60,.3);
+    transform:translateX(100%);transition:transform .35s cubic-bezier(.16,1,.3,1);
+    z-index:51;display:flex;flex-direction:column;
+  }
+  .drawer.open{transform:translateX(0);}
+  .drawer-head{
+    padding:22px 24px;border-bottom:1px solid rgba(156,122,60,.25);
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .drawer-head h3{margin:0;font-size:22px;color:var(--rice);}
+  .drawer-head .close{background:none;border:none;color:var(--rice-dim);font-size:22px;cursor:pointer;}
+  .drawer-body{flex:1;overflow-y:auto;padding:10px 24px;}
+  .empty-cart{color:var(--rice-dim);font-size:13px;text-align:center;margin-top:60px;}
+  .cart-item{
+    display:flex;align-items:center;gap:12px;padding:16px 0;
+    border-bottom:1px solid rgba(156,122,60,.15);
+  }
+  .cart-item .ci-icon{width:38px;height:38px;flex-shrink:0;border-radius:50%;overflow:hidden;border:1.5px solid rgba(232,163,61,.35);}
+  .cart-item .ci-icon img{width:100%;height:100%;object-fit:cover;display:block;}
+  .cart-item .ci-info{flex:1;}
+  .cart-item .ci-name{font-size:14px;color:var(--rice);font-weight:500;}
+  .cart-item .ci-line{font-size:12px;color:var(--rice-dim);}
+  .cart-item .stepper button{width:22px;height:22px;font-size:13px;}
+  .remove-btn{background:none;border:none;color:var(--ember);cursor:pointer;font-size:16px;padding:4px;}
+  .drawer-foot{padding:20px 24px 26px;border-top:1px solid rgba(156,122,60,.25);}
+  .totals-row{display:flex;justify-content:space-between;font-size:13px;color:var(--rice-dim);margin-bottom:6px;}
+  .totals-row.grand{color:var(--rice);font-size:17px;font-weight:600;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(156,122,60,.3);}
+  .gen-bill{
+    width:100%;margin-top:16px;background:var(--ember);color:var(--rice);
+    border:none;padding:14px;border-radius:3px;font-size:14px;letter-spacing:1px;
+    text-transform:uppercase;cursor:pointer;transition:.2s ease;
+  }
+  .gen-bill:hover{background:var(--ember-dark);}
+  .gen-bill:disabled{opacity:.35;cursor:not-allowed;}
+
+  /* ---------- BILL MODAL ---------- */
+  .bill-overlay{
+    position:fixed;inset:0;background:rgba(0,0,0,.7);
+    display:none;align-items:center;justify-content:center;z-index:60;padding:20px;
+  }
+  .bill-overlay.open{display:flex;}
+  .receipt{
+    width:340px;max-height:90vh;overflow-y:auto;
+    background:var(--rice);color:#2a1f17;
+    padding:30px 26px;border-radius:2px;
+    font-family:'Poppins',sans-serif;
+    box-shadow:0 30px 60px rgba(0,0,0,.5);
+    position:relative;
+  }
+  .receipt::before,.receipt::after{
+    content:"";position:absolute;left:0;right:0;height:14px;
+    background:
+      linear-gradient(135deg, var(--rice) 25%, transparent 25%) 0 0/16px 16px,
+      linear-gradient(-135deg, var(--rice) 25%, transparent 25%) 0 0/16px 16px;
+    background-color:var(--charcoal);
+  }
+  .receipt::before{top:-14px;}
+  .receipt::after{bottom:-14px;transform:rotate(180deg);}
+  .r-head{text-align:center;margin-bottom:14px;}
+  .r-head .word{font-family:'Amiri',serif;font-size:26px;}
+  .r-head .sub{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#7a6a55;margin-top:4px;}
+  .r-meta{font-size:11px;color:#7a6a55;display:flex;justify-content:space-between;margin:14px 0;border-top:1px dashed #b8ab8f;border-bottom:1px dashed #b8ab8f;padding:8px 0;}
+  .r-item{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;}
+  .r-item .rn{max-width:190px;}
+  .r-totals{margin-top:14px;border-top:1px dashed #b8ab8f;padding-top:10px;}
+  .r-totals .totals-row{color:#4a3c2c;}
+  .r-totals .totals-row.grand{color:#1b1410;border-top:1px dashed #b8ab8f;}
+  .seal{
+    width:74px;height:74px;margin:20px auto 6px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .r-thanks{text-align:center;font-size:11px;color:#7a6a55;letter-spacing:1px;margin-top:6px;}
+  .receipt-actions{display:flex;gap:10px;margin-top:20px;}
+  .receipt-actions button{
+    flex:1;padding:11px;border:none;border-radius:2px;font-size:12px;letter-spacing:1px;
+    text-transform:uppercase;cursor:pointer;
+  }
+  .receipt-actions .print{background:var(--charcoal);color:var(--rice);}
+  .receipt-actions .newo{background:transparent;border:1px solid var(--charcoal);color:var(--charcoal);}
+  .bill-close{
+    position:absolute;top:8px;right:14px;background:none;border:none;
+    color:#7a6a55;font-size:20px;cursor:pointer;z-index:2;
+  }
+
+  footer{text-align:center;padding:50px 20px 40px;color:var(--rice-dim);font-size:12px;letter-spacing:1px;}
+  footer .word{font-family:'Amiri',serif;font-size:20px;color:var(--saffron);display:block;margin-bottom:8px;}
+
+  @media print{
+    body *{visibility:hidden;}
+    .receipt, .receipt *{visibility:visible;}
+    .receipt{position:fixed;top:0;left:50%;transform:translateX(-50%);box-shadow:none;}
+    .receipt-actions,.bill-close{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">
+    <div class="mark">M</div>
+    <div class="word">Majas Mandi</div>
+  </div>
+  <button class="cart-btn" onclick="openCart()">
+    Order <span class="cart-count" id="cartCount">0</span>
+  </button>
+</nav>
+
+<section class="hero">
+  <div class="steam"><span></span><span></span><span></span></div>
+  <div class="eyebrow">Slow smoked &middot; Open fire &middot; Since the pit</div>
+  <h1>Majas <em>Mandi</em></h1>
+  <p>Rice smoked low and slow under coal, meat roasted to the bone, spice carried over from the old pit. No shortcuts, just mandi the way it's meant to be.</p>
+  <a href="#menu" class="btn-primary">View Menu</a>
+</section>
+
+<main class="menu-section" id="menu"></main>
+
+<footer>
+  <span class="word">Majas Mandi</span>
+  Order in-house &middot; Prices inclusive of taxes shown at billing
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Your Order</h3>
+    <button class="close" onclick="closeCart()">&times;</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot">
+    <div class="totals-row"><span>Subtotal</span><span id="subtotalVal">₹0</span></div>
+    <div class="totals-row"><span>GST (5%)</span><span id="gstVal">₹0</span></div>
+    <div class="totals-row grand"><span>Total</span><span id="totalVal">₹0</span></div>
+    <button class="gen-bill" id="genBillBtn" onclick="generateBill()" disabled>Generate Bill</button>
+  </div>
+</aside>
+
+<div class="bill-overlay" id="billOverlay">
+  <div class="receipt" id="receipt">
+    <button class="bill-close" onclick="closeBill()">&times;</button>
+    <div class="r-head">
+      <div class="word">Majas Mandi</div>
+      <div class="sub">Original Tax Invoice</div>
+    </div>
+    <div class="r-meta">
+      <span id="billOrderNo">Order #0000</span>
+      <span id="billDate">--</span>
+    </div>
+    <div id="billItems"></div>
+    <div class="r-totals">
+      <div class="totals-row"><span>Subtotal</span><span id="rSubtotal">₹0</span></div>
+      <div class="totals-row"><span>GST (5%)</span><span id="rGst">₹0</span></div>
+      <div class="totals-row grand"><span>Total Paid</span><span id="rTotal">₹0</span></div>
+    </div>
+    <div class="seal">
+      <svg viewBox="0 0 80 80" width="74" height="74">
+        <circle cx="40" cy="40" r="37" fill="none" stroke="#8f320a" stroke-width="1.5"/>
+        <circle cx="40" cy="40" r="30" fill="none" stroke="#8f320a" stroke-width="1"/>
+        <text x="40" y="47" text-anchor="middle" font-family="Amiri, serif" font-size="26" fill="#8f320a">M</text>
+        <path d="M14 40 A26 26 0 0 1 40 14" fill="none" stroke="#8f320a" stroke-width="1"/>
+        <path d="M66 40 A26 26 0 0 1 40 66" fill="none" stroke="#8f320a" stroke-width="1"/>
+      </svg>
+    </div>
+    <div class="r-thanks">Thank you &middot; Come again</div>
+    <div class="receipt-actions">
+      <button class="print" onclick="window.print()">Print</button>
+      <button class="newo" onclick="newOrder()">New Order</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const MENU = [
+  {id:1, name:"Chicken Mandi", cat:"Signature Mandi", desc:"Slow-smoked basmati with a tender roasted chicken leg.", price:180, color:"#e8a33d", photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Chicken%20mandi.jpg"},
+  {id:2, name:"Mutton Mandi", cat:"Signature Mandi", desc:"Tender mutton pieces over fragrant long-grain rice.", price:320, color:"#8b3a2a", photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Mutton%20Biryani.jpg"},
+  {id:3, name:"Beef Mandi", cat:"Signature Mandi", desc:"Slow-cooked beef chunks with smoked rice and whole spice.", price:200, color:"#6b3f2a", photo:"https://commons.wikimedia.org/wiki/Special:FilePath/A%20plate%20of%20rice%20with%20beef.jpg"},
+  {id:4, name:"Prawns Mandi", cat:"Signature Mandi", desc:"Char-grilled prawns tossed through saffron rice.", price:280, color:"#d9714e", photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Spicy%20fried%20King%20Prawns.jpg"},
+  {id:5, name:"Fish Mandi", cat:"Signature Mandi", desc:"Coastal-spiced fish fillet over smoked mandi rice.", price:250, color:"#c97b4a", photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Sayadiyah%20Fish.jpg"},
+  {id:6, name:"Egg Mandi", cat:"Signature Mandi", desc:"Boiled eggs, ghee-roasted rice, crisp fried onions.", price:120, color:"#e8c468", photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Mutta%20Biryani.JPG"},
+  {id:8, name:"Family Feast Mandi", cat:"Signature Mandi", desc:"Whole roasted chicken platter with rice, serves four.", price:650, color:"#b5651d", photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Mandi%20with%20Chickens.jpg"},
+  {id:9, name:"Mandi Salan", cat:"Sides", desc:"Slow-simmered gravy served alongside the rice.", price:40, color:"#a5462b", photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Mutton%20curry%20with%20rice.jpg"},
+  {id:10, name:"Onion Raita", cat:"Sides", desc:"Cooling yoghurt with onion and mint.", price:30, color:"#e9e4d3", photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Tomato%20Rice%20%26%20Onion%20Raitha.JPG"},
+  {id:11, name:"Papad", cat:"Sides", desc:"Roasted lentil crisp.", price:15, color:"#d8b26a", photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Pappadam%20eaten%20in%20Kerala.jpg"},
+  {id:12, name:"Arabian Salad", cat:"Sides", desc:"Cucumber, tomato, lemon and sumac.", price:35, color:"#7a8f4a", photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Tomato%20cucumber%20salad.jpg"},
+  {id:13, name:"Sulaimani Chai", cat:"Beverages", desc:"Spiced black tea, no milk.", price:25, color:"#8c4a28", photo:"https://commons.wikimedia.org/wiki/Special:FilePath/A%20cup%20of%20chai.JPG"},
+  {id:14, name:"Soft Drink", cat:"Beverages", desc:"Chilled bottle, choice of flavour.", price:40, color:"#c1440e", photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Cold%20drinks.jpg"},
+];
+const CATS = [
+  {name:"Signature Mandi", desc:"Rice and meat, smoked together in the same pot."},
+  {name:"Sides", desc:"Small plates that ride alongside the main platter."},
+  {name:"Beverages", desc:"Something to cool things down."}
+];
+
+let cart = {}; // id -> qty
+
+function plateIcon(color, size){
+  return `<svg viewBox="0 0 64 64" width="${size}" height="${size}">
+    <ellipse cx="32" cy="46" rx="26" ry="7" fill="rgba(0,0,0,.25)"/>
+    <circle cx="32" cy="32" r="26" fill="#3a2c20"/>
+    <circle cx="32" cy="32" r="21" fill="#f3e8d2"/>
+    <ellipse cx="32" cy="30" rx="14" ry="10" fill="${color}"/>
+    <path d="M20 26c2-3 6-3 8 0M36 26c2-3 6-3 8 0" stroke="#3a2c20" stroke-width="1.2" fill="none" opacity=".4"/>
+  </svg>`;
+}
+
+// Renders the dish photo; if it fails to load, swap silently to the illustrated icon.
+function photoTag(item){
+  const fallback = plateIcon(item.color, 64).replace(/"/g, '&quot;');
+  return `<img src="${item.photo}" alt="${item.name}" loading="lazy"
+    onerror="this.parentElement.innerHTML='${fallback}'">`;
+}
+
+function renderMenu(){
+  const main = document.getElementById('menu');
+  main.innerHTML = '';
+  CATS.forEach(cat=>{
+    const items = MENU.filter(m=>m.cat===cat.name);
+    const head = document.createElement('div');
+    head.className='cat-head';
+    head.innerHTML = `<h2>${cat.name}</h2><div class="line"></div>`;
+    main.appendChild(head);
+    const descEl = document.createElement('p');
+    descEl.className='cat-desc';
+    descEl.textContent = cat.desc;
+    main.appendChild(descEl);
+
+    const grid = document.createElement('div');
+    grid.className='grid';
+    items.forEach(item=>{
+      const card = document.createElement('div');
+      card.className='card';
+      card.innerHTML = `
+        <div class="card-top">
+          <div class="plate">${photoTag(item)}</div>
+          <h3>${item.name}</h3>
+        </div>
+        <p class="desc">${item.desc}</p>
+        <div class="card-bottom">
+          <span class="price">₹${item.price}</span>
+          <div class="stepper">
+            <button onclick="changeQty(${item.id},-1)">−</button>
+            <span class="qty" id="qty-${item.id}">0</span>
+            <button onclick="changeQty(${item.id},1)">+</button>
+          </div>
+        </div>`;
+      grid.appendChild(card);
+    });
+    main.appendChild(grid);
+  });
+}
+
+function changeQty(id, delta){
+  const current = cart[id] || 0;
+  const next = Math.max(0, current + delta);
+  if(next === 0){ delete cart[id]; } else { cart[id] = next; }
+  const qtyEl = document.getElementById('qty-'+id);
+  if(qtyEl) qtyEl.textContent = next;
+  renderCart();
+}
+
+function cartTotals(){
+  let subtotal = 0, count = 0;
+  Object.keys(cart).forEach(id=>{
+    const item = MENU.find(m=>m.id===Number(id));
+    subtotal += item.price * cart[id];
+    count += cart[id];
+  });
+  const gst = Math.round(subtotal * 0.05);
+  return {subtotal, gst, total: subtotal + gst, count};
+}
+
+function renderCart(){
+  const body = document.getElementById('drawerBody');
+  const ids = Object.keys(cart);
+  const {subtotal, gst, total, count} = cartTotals();
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('subtotalVal').textContent = '₹'+subtotal;
+  document.getElementById('gstVal').textContent = '₹'+gst;
+  document.getElementById('totalVal').textContent = '₹'+total;
+  document.getElementById('genBillBtn').disabled = count === 0;
+
+  if(ids.length === 0){
+    body.innerHTML = '<div class="empty-cart">Your plate is empty.<br>Add something from the menu.</div>';
+    return;
+  }
+  body.innerHTML = '';
+  ids.forEach(id=>{
+    const item = MENU.find(m=>m.id===Number(id));
+    const qty = cart[id];
+    const row = document.createElement('div');
+    row.className='cart-item';
+    row.innerHTML = `
+      <div class="ci-icon">${photoTag(item)}</div>
+      <div class="ci-info">
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-line">₹${item.price} × ${qty} = ₹${item.price*qty}</div>
+      </div>
+      <div class="stepper">
+        <button onclick="changeQty(${item.id},-1)">−</button>
+        <span class="qty">${qty}</span>
+        <button onclick="changeQty(${item.id},1)">+</button>
+      </div>
+      <button class="remove-btn" onclick="removeItem(${item.id})">🗑</button>`;
+    body.appendChild(row);
+  });
+}
+
+function removeItem(id){
+  delete cart[id];
+  const qtyEl = document.getElementById('qty-'+id);
+  if(qtyEl) qtyEl.textContent = 0;
+  renderCart();
+}
+
+function openCart(){
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+}
+function closeCart(){
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+
+function generateBill(){
+  const {subtotal, gst, total} = cartTotals();
+  const orderNo = Math.floor(1000 + Math.random()*9000);
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}) +
+                  ', ' + now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+
+  document.getElementById('billOrderNo').textContent = 'Order #'+orderNo;
+  document.getElementById('billDate').textContent = dateStr;
+
+  const itemsEl = document.getElementById('billItems');
+  itemsEl.innerHTML = '';
+  Object.keys(cart).forEach(id=>{
+    const item = MENU.find(m=>m.id===Number(id));
+    const qty = cart[id];
+    const row = document.createElement('div');
+    row.className='r-item';
+    row.innerHTML = `<span class="rn">${qty}× ${item.name}</span><span>₹${item.price*qty}</span>`;
+    itemsEl.appendChild(row);
+  });
+
+  document.getElementById('rSubtotal').textContent = '₹'+subtotal;
+  document.getElementById('rGst').textContent = '₹'+gst;
+  document.getElementById('rTotal').textContent = '₹'+total;
+
+  document.getElementById('billOverlay').classList.add('open');
+}
+
+function closeBill(){
+  document.getElementById('billOverlay').classList.remove('open');
+}
+
+function newOrder(){
+  cart = {};
+  renderMenu();
+  renderCart();
+  closeBill();
+  closeCart();
+}
+
+renderMenu();
+renderCart();
+</script>
+</body>
+</html>
